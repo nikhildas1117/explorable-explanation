@@ -1,0 +1,9 @@
+# Dependenceis
+node_modules/
+
+# Build Output
+dist/
+
+
+# Etc.
+.DS_store

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>An Explorable Explanation of Zsigmondy Sets</title>
+
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$']]
+            }
+        };
+    </script>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+    <style>
+        body {
+            max-width: 1000px;
+            margin: 10px auto;
+            padding: 0 24px;
+            font-family: "Gill Sans", sans-serif;
+            font-size: 16px;
+            line-height: 1.75;
+            color: #666;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: maroon;
+            font-size: 38px;
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        
+
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Zsigmondy Sets</h1>
+        <p class="author">Nikhil Das </p>
+    </header>
+
+    <main>
+        <section>
+            <p> Priors Required: &nbsp; Addition, Division, Exponents</p>
+            <p> Learning Goals: </p>
+            <ol>
+                <li> Explain what "dynamics" means in the context of mathematics.</li>
+                <li> Explain what prime factorization is.</li>
+                <li> Explain what a primitive prime divisor is.</li>
+                <li> Explain what a Zsigmondy set is.</li>
+            </ol>
+        </section>
+    
+        <hr>
+
+        <section>
+            <p> What is a <strong>sequence?</strong></p>
+            <p> Consider the following map: </p>
+            $$f(x) = x^2 + 1$$
+            <p> If we apply this map once to $x=0$, we get $f(0) = 1$. </p>
+            <p> If we apply this map twice, we get:</p>
+            $$f(f(0)) = f(1) = 2 $$
+            <p> Each time we apply the map, we get a new term. These terms define a <strong>sequence</strong>. </p>
+            <p> See what kinds of sequence you can create!</p>
+
+            <div class="sequence-explorer">
+                <label for="function">Function f(x):</label>
+                <input id="function" type="text" value="x^2 + 1">
+
+                <label for="starting-point">Starting point:</label>
+                <input id="starting-point" type="number" value="0">
+
+                <button id="generate">Generate Sequence</button>
+
+                <ol id="sequence"></ol>
+            </div>
+        </section>
+
+
+    </main>
+
+    <script type="module" src="./sequence.ts"></script>
+</body>
+</html>
