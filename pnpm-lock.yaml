@@ -185,6 +185,12 @@ importers:
 
   .:
     dependencies:
+      extra-bigint:
+        specifier: ^1.4.1
+        version: 1.4.1
+      mathjax:
+        specifier: ^3.2.2
+        version: 3.2.2
       mathjs:
         specifier: ^15.3.0
         version: 15.3.0
@@ -442,6 +448,9 @@ packages:
   escape-latex@1.2.0:
     resolution: {integrity: sha512-nV5aVWW1K0wEiUIEdZ4erkGGH8mDxGyxSeqPzRNtWP7ataw+/olFObw7hujFWlVjNsaDFw5VZ5NzVSIqRgfTiw==}
 
+  extra-bigint@1.4.1:
+    resolution: {integrity: sha512-2GECd89xFG5J2dwCdQUMuZwrqGn1kauA2/0kf5keSKXKcrtgtTLSkFH5UnmFqshmm2QnTWxtFcqeF0YREYH4aQ==}
+
   fdir@6.5.0:
     resolution: {integrity: sha512-tIbYtZbucOs0BRGqPJkshJUYdL+SDH7dVM8gjy+ERp3WAUjLEFJE+02kanyHtwjWOnwrKYBiwAmM0p4kLJAnXg==}
     engines: {node: '>=12.0.0'}
@@ -536,6 +545,9 @@ packages:
   lightningcss@1.33.0:
     resolution: {integrity: sha512-WkUDrojuJs0xkgGf2udWxa3yGBRxPtxUkB79i6aCZLRgc7PM8fZe9TosfPDcvEpQZbuFASnHYmRLBLUbmLOIIA==}
     engines: {node: '>= 12.0.0'}
+
+  mathjax@3.2.2:
+    resolution: {integrity: sha512-Bt+SSVU8eBG27zChVewOicYs7Xsdt40qm4+UpHyX7k0/O9NliPc+x77k1/FEsPsjKPZGJvtRZM1vO+geW0OhGw==}
 
   mathjs@15.3.0:
     resolution: {integrity: sha512-btNnlM9hAaxg02qO6om/PxVHLHmI9r3xGoORaUQmMIxJ6JbmG54UFnZYh//ThofM/pHvbqDA+f5LaA6QSNO1hg==}
@@ -761,6 +773,8 @@ snapshots:
 
   escape-latex@1.2.0: {}
 
+  extra-bigint@1.4.1: {}
+
   fdir@6.5.0(picomatch@4.0.7):
     optionalDependencies:
       picomatch: 4.0.7
@@ -820,6 +834,8 @@ snapshots:
       lightningcss-linux-x64-musl: 1.33.0
       lightningcss-win32-arm64-msvc: 1.33.0
       lightningcss-win32-x64-msvc: 1.33.0
+
+  mathjax@3.2.2: {}
 
   mathjs@15.3.0:
     dependencies:

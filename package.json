@@ -4,14 +4,17 @@
   "type": "module",
   "packageManager": "pnpm@12.29.0",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build"
+    "dev": "pnpm setup && vite",
+    "build": "vite build",
+    "setup": "mkdir -p public/mathjax && cp -R node_modules/mathjax/es5/. public/mathjax/"
   },
   "devDependencies": {
     "typescript": "^7.0.2",
     "vite": "^8.4.2"
   },
   "dependencies": {
+    "extra-bigint": "^1.4.1",
+    "mathjax": "^3.2.2",
     "mathjs": "^15.3.0"
   }
 }

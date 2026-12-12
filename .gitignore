@@ -4,6 +4,9 @@ node_modules/
 # Build Output
 dist/
 
+# Generated Files
+public/mathjax/
+
 
 # Etc.
 .DS_store

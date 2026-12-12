@@ -25,7 +25,8 @@ function generateSequence(): void {
             output.appendChild(item);
         }
     } catch (error) {
-        output.textContent = "Unable to generate the sequence.";
+        output.textContent = `This sequence contains iterates of more than 308 digits!
+            Try changing some parameters to see what's possible :) `;
     }
 }
 
