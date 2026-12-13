@@ -1,4 +1,5 @@
 import "./sequence-ppd.css";
+import posthog from "./analytics";
 import { primeExponentials } from "extra-bigint";
 import { compile, bignumber } from "mathjs";
 
@@ -90,6 +91,10 @@ function renderSequence(n: number): void {
 }
 
 el("generate-sequence").addEventListener("click", () => {
+    posthog.capture("ppd_sequence_generated", {
+        map: mapInput.value
+    });
+
     try {
         const generated = generateSequence(mapInput.value);
         if (!generated.length) throw new Error("The iterates are too large.");
@@ -105,4 +110,12 @@ el("generate-sequence").addEventListener("click", () => {
 
 slider.addEventListener("input", () => {
     if (sequence.length) renderSequence(Number(slider.value));
+});
+
+slider.addEventListener("change", () => {
+    if (sequence.length) {
+        posthog.capture("ppd_slider_changed", {
+            iteration: Number(slider.value)
+        });
+    }
 });

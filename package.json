@@ -15,6 +15,7 @@
   "dependencies": {
     "extra-bigint": "^1.4.1",
     "mathjax": "^3.2.2",
-    "mathjs": "^15.3.0"
+    "mathjs": "^15.3.0",
+    "posthog-js": "^1.458.9"
   }
 }

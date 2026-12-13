@@ -1,4 +1,5 @@
 import { compile } from "mathjs";
+import posthog from "./analytics";
 
 function generateSequence(): void {
     const functionInput = document.getElementById("function") as HTMLInputElement;
@@ -7,6 +8,12 @@ function generateSequence(): void {
 
     const expression: string = functionInput.value;
     let x: number = Number(startingInput.value);
+
+    // Track interaction
+    posthog.capture("sequence_generated", {
+        map: expression,
+        starting_point: Number.isFinite(x) ? x : null
+    });
 
     output.innerHTML = "";
 
