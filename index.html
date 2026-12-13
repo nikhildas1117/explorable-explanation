@@ -103,7 +103,7 @@
             $$1234567890123456789012345678901234567890 = 2 * 3^2 * 5 * 73 * 101 * 137 * 3541 * 3607 * 3803 * 27961 * 1676321 * 5964848081$$
 
             <p> Observe all the factors are prime! This can be done with any number. </p>
-            <p> Pick your favorite big number and see what prime factorization you can find!</p>
+            <p> Pick your favorite big number and see what prime factorization you get!</p>
             <div class="factorization-explorer">
                 <label for="number-input">Enter a number:</label>
                 <input id="number-input" type="text" value="360">
@@ -114,10 +114,66 @@
 
         </section> 
 
+        <hr>
+
+        <section>
+            <p> What is a <strong> primitive prime divisor</strong>?</p>
+            <p> Now that we have an understanding of sequences and prime factorization, we can look at primitive prime divisors.
+                Consider the following sequence starting at $x=0$: 
+            </p>
+            $$f(x) = x^2 + 1$$
+            <p>The iterates are:</p>
+            $$1, 2, 5, 26, 677, \ldots$$
+            <p> Now observe the prime factorization of each term:</p>
+            $$1$$
+            $$2$$
+            $$5$$
+            $$26 = 2 * 13$$
+            $$677 = 677$$
+            <p> A prime factor $p$ is called a <strong> primitive prime divisor</strong> if it divides
+            some term in the sequence but does not divide any earlier term.</p>
+            <p> Enter a map here to see the primitive prime divisors of its first 6 iterates: </p>
+
+            <div class="sequence-ppd-explorer">
+                <div class="map-input">
+                    <label for="map">f(x) =</label>
+                    <input id="map" type="text" value="x^2+1">
+                    <button id="generate-sequence">Generate</button>
+                </div>
+
+                <p>Choose an iteration: n = <span id="iteration">1</span></p>
+
+                <input id="iteration-slider"
+                    type="range" min="1" max="6" value="1">
+
+                <div class="current-iterate">
+                    <div>
+                        <small>CURRENT VALUE</small>
+                        <p id="current-value"></p>
+                    </div>
+
+                    <div>
+                        <small>PRIME FACTORIZATION</small>
+                        <p id="current-factors"></p>
+                    </div>
+                </div>
+
+                <p id="primitive-status"></p>
+
+                <small>SEQUENCE HISTORY</small>
+                <div id="sequence-history"></div>
+                <p id="zsigmondy-set"></p>
+            </div>
+
+            <p> Thus we see that a <strong>Zsigmondy set</strong> is the set of all indices which do NOT have a primitive prime divisor.</p>
+
+        </section>
+
 
     </main>
 
     <script type="module" src="./src/sequence.ts"></script>
     <script type="module" src="./src/factorization.ts"></script>
+    <script type="module" src="./src/sequence-ppd.ts"></script>
 </body>
 </html>

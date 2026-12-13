@@ -1,5 +1,6 @@
 import { primeExponentials } from "extra-bigint";
 
+
 // Update Window interface
 declare global {
     interface Window {

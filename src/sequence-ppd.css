@@ -1,0 +1,70 @@
+.sequence-ppd-explorer {
+    background: #f0f0e8;
+    border: 1px solid #d5d5cb;
+    border-radius: 8px;
+    padding: 32px;
+    margin: 24px 0;
+}
+
+.map-input {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#iteration-slider {
+    width: 100%;
+    accent-color: #416e75;
+}
+
+.current-iterate {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    padding: 24px 0;
+    margin-top: 24px;
+    border-top: 1px solid #d5d5cb;
+}
+
+#current-value {
+    font-size: 28px;
+    color: #416e75;
+    overflow-wrap: anywhere;
+}
+
+.factor {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 4px;
+    margin: 3px 0;
+}
+
+.primitive {
+    background: #d6e7dd;
+    color: #326b50;
+}
+
+.previous {
+    background: #e0e0dc;
+    color: #666;
+}
+
+.sequence-row {
+    display: grid;
+    grid-template-columns: 60px 1fr 2fr;
+    gap: 16px;
+    align-items: center;
+    padding: 16px 0;
+    border-top: 1px solid #d5d5cb;
+    overflow-wrap: anywhere;
+}
+
+#primitive-status {
+    background: #e1e8e2;
+    padding: 14px;
+}
+
+.sequence-ppd-explorer small {
+    color: #777;
+    letter-spacing: 1px;
+}
