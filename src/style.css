@@ -1,0 +1,115 @@
+body {
+    max-width: 1000px;
+    margin: 10px auto;
+    padding: 0 24px;
+    font-family: "Gill Sans", sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+    color: #666;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+h1 {
+    color: maroon;
+    font-size: 38px;
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+.sequence-explorer,
+.factorization-explorer {
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+.presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+button,
+input {
+    font: inherit;
+    padding: 4px 10px;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: default;
+    opacity: 0.5;
+}
+
+.explore {
+    border-left: 3px solid maroon;
+    padding-left: 14px;
+    margin: 20px 0;
+}
+
+.primitive {
+    color: #16803c;
+    font-weight: bold;
+}
+
+.previous {
+    color: #666;
+}
+
+.exceptional {
+    background: #fff1dc;
+}
+
+.factor {
+    cursor: help;
+}
+
+.prediction {
+    margin: 16px 0;
+}
+
+#prediction-result {
+    font-weight: bold;
+}
+
+.zsigmondy-table {
+    width: 100%;
+    text-align: center;
+}
+
+.notepad {
+    margin: 20px 0;
+}
+
+.notepad label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.notepad textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    font: inherit;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fffdf5;
+    resize: vertical;
+}

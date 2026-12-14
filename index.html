@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>An Explorable Explanation of Zsigmondy Sets</title>
+    <link rel="stylesheet" href="./src/style.css">
 
     <script>
         MathJax = {
@@ -14,139 +16,317 @@
     </script>
 
     <script defer src="./mathjax/tex-chtml.js"></script>
-
-    <style>
-        body {
-            max-width: 1000px;
-            margin: 10px auto;
-            padding: 0 24px;
-            font-family: "Gill Sans", sans-serif;
-            font-size: 16px;
-            line-height: 1.75;
-            color: #666;
-        }
-
-        header {
-            text-align: center;
-            margin-bottom: 20px;
-        }
-
-        h1 {
-            color: maroon;
-            font-size: 38px;
-            line-height: 1.2;
-            margin-bottom: 10px;
-        }
-
-        
-
-
-    </style>
 </head>
 
 <body>
 
     <header>
-        <h1>Zsigmondy Sets</h1>
-        <p class="author">Nikhil Das </p>
+        <h1>An Explorable Explanation of Zsigmondy Sets</h1>
+        <p class="author">Nikhil Das (December 2026)</p>
     </header>
 
     <main>
+
         <section>
-            <p> Priors Required: &nbsp; Addition, Division, Exponents</p>
-            <p> Learning Goals: </p>
+            <p>Prerequisites: &nbsp; Addition, Division, Exponents</p>
+
+            <p>Learning Goals:</p>
+
             <ol>
-                <li> Explain what "dynamics" means in the context of mathematics.</li>
-                <li> Explain what prime factorization is.</li>
-                <li> Explain what a primitive prime divisor is.</li>
-                <li> Explain what a Zsigmondy set is.</li>
+                <li>Explain what <strong>dynamics </strong> is.</li>
+                <li>Explain what <strong>prime factorization</strong> is.</li>
+                <li>Explain what a <strong>primitive prime divisor</strong> is.</li>
+                <li>Explain what a <strong>Zsigmondy set</strong> is.</li>
             </ol>
         </section>
-    
+
         <hr>
 
         <section>
-            <p> What is a <strong>sequence</strong>?</p>
-            <p> Consider the following map: </p>
+            <h2>What is dynamics?</h2>
+
+            <p>Consider the following map:</p>
+
             $$f(x) = x^2 + 1$$
-            <p> If we apply this map once to $x=0$, we get $f(0) = 1$. </p>
-            <p> If we apply this map twice, we get:</p>
-            $$f(f(0)) = f(1) = 2 $$
-            <p> Each time we apply the map, we get a new term. These terms define a <strong>sequence</strong>. </p>
-            <p> See what kinds of sequences you can create!</p>
+
+            <p>
+                If we apply this map once to $x=0$,
+                we get $f(0)=1$.
+            </p>
+
+            <p>If we apply this map twice, we get:</p>
+
+            $$f(f(0)) = f(1) = 2$$
+
+            <p>
+                Applying this map three times gives:
+            </p>
+
+            $$f(f(f(0))) = f(f(1)) = f(2) = 5$$
+
+            <p>
+                Each time we apply this map, we get a new term. Each term is called an <strong>iterate</strong>.
+            </p>
+
+            <p>
+                These iterates form a <strong>sequence</strong>: 1, 2, 5 ...
+            </p>
+
+            <p>
+                What do you think the next term will be?
+                Generate the sequence one term at a time to find out.
+            </p>
 
             <div class="sequence-explorer">
-                <label for="function">Function f(x):</label>
-                <input id="function" type="text" value="x^2 + 1">
 
-                <label for="starting-point">Starting point:</label>
-                <input id="starting-point" type="number" value="0">
+                <small>Try it out!</small>
 
-                <button id="generate">Generate Sequence</button>
+                <div class="presets">
+                    <button data-function="x+1">x + 1</button>
+                    <button data-function="2*x">2x</button>
+                    <button data-function="x^2+1">x² + 1</button>
+                    <button data-function="x^2-2">x² − 2</button>
+                </div>
+
+                <div class="controls">
+                    <label for="function">Function f(x):</label>
+                    <input id="function" type="text" value="x^2+1">
+
+                    <label for="starting-point">Starting point:</label>
+                    <input id="starting-point" type="number" value="0">
+                </div>
 
                 <ol id="sequence"></ol>
+
+                <div class="controls">
+                    <button id="next-iterate">Next Iterate</button>
+                    <button id="generate">Generate All</button>
+                    <button id="reset-sequence">Reset</button>
+                </div>
+
             </div>
+
+            <div class="explore">
+                <strong>Explore:</strong>
+                <p>
+                    Compare the maps $x+1$ and $x^2+1$.
+                    Which sequence grows faster?
+                </p>
+                <p>
+                    Try $f(x)=x^2-2$ starting at 0.
+                    Does the sequence continue growing? 
+                    What if you start at 1?
+                </p>
+                <p>
+                    Try hypothesizing about a pattern you might see in $x^2+3$.
+                </p>
+            </div>
+            <div class="notepad">
+                <label for="sequence-notes">Journal</label>
+                <textarea
+                    id="sequence-notes"
+                    placeholder="What did you notice? Jot down your thoughts..."
+                    rows="3"></textarea>
+            </div>
+
+            <p>
+                Loosely, <strong>dynamics</strong> is the study of how sequences geenerated by repeatedly applying a map evolve.
+            </p>
+
+            <p>
+                As you can see, even simple maps can produce very different behaviors!
+            </p>
         </section>
 
-        <!-- TODO: Perhaps pose question to list patterns they see in the map they chose to emphasize difficulty.-->
-
-        <p> <strong> Dynamics</strong> is the study of seqeuences generated by a map as you've just created above. </p>
-        <p> As you can see, trying to find patterns in these sequences, even in only the first 10 iterates, is complex and difficult!</p>
-
         <hr>
 
         <section>
-            <p> What is <strong> prime factorization</strong>?</p>
-            <p> Consider the number 12. We can write 12 as a product of prime numbers:</p> 
-            $$12 = 2^2 * 3$$
-            <p> Now consider any super large number! Let's say <strong> 1234567890123456789012345678901234567890</strong>. We can write it as:</p>
-            $$1234567890123456789012345678901234567890 = 2 * 3^2 * 5 * 73 * 101 * 137 * 3541 * 3607 * 3803 * 27961 * 1676321 * 5964848081$$
+            <h2>What is prime factorization?</h2>
 
-            <p> Observe all the factors are prime! This can be done with any number. </p>
-            <p> Pick your favorite big number and see what prime factorization you get!</p>
+            <p>
+                A prime number is an integer greater than 1
+                that is divisible only by 1 and itself.
+            </p>
+
+            <p>
+                Consider the number 12. We can write 12
+                as a product of prime numbers:
+            </p>
+
+            $$12 = 2^2 \times 3$$
+
+            <p>Even very large integers can be written this way! Consider draging my hand across the top of the keyboard:</p>
+
+            $$1234567890 = 2 \times 3^2 \times 5
+            \times 3607 \times 3803$$
+
+            <p>
+                Every integer greater than 1 has a unique prime
+                factorization.
+            </p>
+
+            <p>
+                A natural question to ask is: 
+                <i>What numbers have the same and different prime factors?</i>
+            </p>
+
             <div class="factorization-explorer">
-                <label for="number-input">Enter a number:</label>
-                <input id="number-input" type="text" value="360">
-                <button id="factorize">Factorize</button>
-                <p id="factorization-result"></p>
+
+                <small>Try an example!</small>
+
+                <div class="presets">
+                    <button data-number="12" data-compare="148140">
+                        12 and 148140
+                    </button>
+
+                    <button data-number="12" data-compare="36">
+                        12 and 36
+                    </button>
+
+                    <button data-number="14" data-compare="70">
+                        14 and 70
+                    </button>
+                </div>
+
+                <div class="controls">
+                    <label for="number-input">First number:</label>
+                    <input id="number-input" type="text" value="12">
+
+                    <label for="compare-input">Second number:</label>
+                    <input id="compare-input" type="text" value="90">
+
+                    <button id="factorize">Factorize</button>
+                </div>
+
+                <p>
+                    <span class="primitive">Green</span> indicates
+                    primes that appear in the second number
+                    but not in the first.
+                </p>
+
+                <div id="factorization-result"></div>
+
             </div>
 
+            <div class="explore">
+                <strong>Explore:</strong>
 
-        </section> 
+                <p>
+                    Can you find a number larger than 720
+                    that contains no new prime factors?
+                </p>
+
+                <p>
+                    Can you find a number that shares
+                    no prime factors with 720?
+                </p>
+            </div>
+            <div class="notepad">
+                <label for="factorization-notes">Journal</label>
+                <textarea
+                    id="factorization-notes"
+                    placeholder="What did you notice? Jot down your thoughts..."
+                    rows="3"></textarea>
+            </div>
+
+            <p>
+                Observe that a larger number does not necessarily
+                introduce new primes. This perhaps unintuitive observation will become
+                important below.
+            </p>
+        </section>
 
         <hr>
 
         <section>
-            <p> What is a <strong> primitive prime divisor</strong>?</p>
-            <p> Now that we have an understanding of sequences and prime factorization, we can look at primitive prime divisors.
-                Consider the following sequence starting at $x=0$: 
+            <h2>What is a primitive prime divisor (PPD)?</h2>
+
+            <p>
+                Now that we understand sequences and prime
+                factorization, we can combine the two ideas.
             </p>
+
+            <p>Consider the following map starting at $x=0$:</p>
+
             $$f(x) = x^2 + 1$$
-            <p>The iterates are:</p>
+
+            <p>As we found above, the iterates are:</p>
+
             $$1, 2, 5, 26, 677, \ldots$$
-            <p> Now observe the prime factorization of each term:</p>
-            $$1$$
-            $$2$$
-            $$5$$
-            $$26 = 2 * 13$$
+
+            <p>Observe the prime factorization of each term:</p>
+
+            $$1 =1$$
+            $$2 = 2$$
+            $$5 = 5$$
+            $$26 = 2 \times 13$$
             $$677 = 677$$
-            <p> A prime factor $p$ is called a <strong> primitive prime divisor</strong> if it divides
-            some term in the sequence but does not divide any earlier term.</p>
-            <p> Enter a map here to see the primitive prime divisors of its first 6 iterates: </p>
+
+            <p>
+                When we reach 26, the prime 2 has already appeared.
+                However, the prime 13 has not.
+            </p>
+
+            <p>
+                We say a prime $p$ is called a
+                <strong>primitive prime divisor</strong>
+                of a term if it divides that iterate but not
+                any earlier iterate in the sequence.
+            </p>
+
+            <p>
+                Explore the following maps starting at $x=0$.
+                Try to predict whether the next iterate will contain
+                a PPD before revealing it.
+            </p>
 
             <div class="sequence-ppd-explorer">
+
+                <small>Try it out!</small>
+
+                <div class="presets">
+                    <button data-map="x^2+1">x² + 1</button>
+                    <button data-map="x^2+2">x² + 2</button>
+                    <button data-map="x^2+4">x² + 4</button>
+                    <button data-map="x^2-2">x² − 2</button>
+                </div>
+
                 <div class="map-input">
                     <label for="map">f(x) =</label>
                     <input id="map" type="text" value="x^2+1">
-                    <button id="generate-sequence">Generate</button>
                 </div>
 
-                <p>Choose an iteration: n = <span id="iteration">1</span></p>
+                <div class="prediction">
+
+                    <strong>
+                        Will the next iterate contain a PPD?
+                    </strong>
+
+                    <div class="controls">
+                        <button id="predict-new">Yes</button>
+                        <button id="predict-none">No</button>
+                    </div>
+
+                    <p id="prediction-result" aria-live="polite"></p>
+
+                </div>
+
+                <p>
+                    <span class="primitive">Green: New prime</span>
+                    &nbsp; | &nbsp;
+                    <span class="previous">Gray: Previously seen prime</span>
+                </p>
+
+                <p>
+                    Choose an iteration:
+                    n = <span id="iteration">1</span>
+                </p>
 
                 <input id="iteration-slider"
-                    type="range" min="1" max="6" value="1">
+                    type="range" min="1" max="8" value="1">
 
                 <div class="current-iterate">
+
                     <div>
                         <small>CURRENT VALUE</small>
                         <p id="current-value"></p>
@@ -156,24 +336,163 @@
                         <small>PRIME FACTORIZATION</small>
                         <p id="current-factors"></p>
                     </div>
+
                 </div>
 
                 <p id="primitive-status"></p>
 
                 <small>SEQUENCE HISTORY</small>
+
                 <div id="sequence-history"></div>
-                <p id="zsigmondy-set"></p>
+
+                <small>
+                    Up to 8 iterates can be displayed. Iterates stop earlier if they are greater than 100 billion.
+                </small>
+
             </div>
 
-            <p> Thus we see that a <strong>Zsigmondy set</strong> is the set of all indices which do NOT have a primitive prime divisor.</p>
+            <div class="explore">
+                <strong>Explore:</strong>
+
+                <p>
+                    How well do you predict PPDs for different maps? Is it intuitive?
+                </p>
+
+                <p>
+                    Try $f(x)=x^2-2$.
+                    Why do new primes stop appearing?
+                </p>
+
+                <p>
+                    Compare $f(x)=x^2+2$ and $f(x)=x^2+4$.
+                    Do you notice any patterns? If so, what?
+                </p>
+            </div>
+
+            <div class="notepad">
+                <label for="ppd-notes">Journal</label>
+                <textarea
+                    id="ppd-notes"
+                    placeholder="What did you notice? Jot down your thoughts..."
+                    rows="3"></textarea>
+            </div>
+
+            <hr>
+
+            
+            <h2>What is a Zsigmondy set?</h2>
+
+            <p>
+                A <strong>Zsigmondy set</strong> is the set of
+                indices that do not have
+                a primitive prime divisor.
+            </p>
+
+            <p>A natural question to consider is whether or not the Zsigmondy set is finite?</p>
+
+            <p>Consider the following map starting at $x=0$:</p>
+
+            $$f(x) = x^2 - 2$$
+
+            <p>
+                Reveal the iterates one at a time.
+                Pay attention to which prime factors appear.
+            </p>
+
+            <div class="sequence-ppd-explorer">
+
+                <table class="zsigmondy-table">
+                    <thead>
+                        <tr>
+                            <th>Index</th>
+                            <th>Calculation</th>
+                            <th>Factorization</th>
+                            <th>New Primes</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="zsigmondy-history"></tbody>
+                </table>
+
+                <p id="zsigmondy-prompt" aria-live="polite"></p>
+
+                <div class="controls">
+                    <button id="zsigmondy-next">Reveal Next Iterate</button>
+                    <button id="zsigmondy-reset">Reset</button>
+                </div>
+
+                <div id="zsigmondy-question" hidden>
+                    <p>
+                        <strong>
+                            Can you determine the entire Zsigmondy set
+                            without computing any more iterates?
+                        </strong>
+                    </p>
+
+                    <button id="zsigmondy-reveal">Reveal Explanation</button>
+
+                    <div id="zsigmondy-explanation" hidden>
+                        <p>
+                            Notice that $f(2)=2$. Once the sequence reaches 2,
+                            every next iterate is also 2.
+                        </p>
+
+                        <p>
+                            Since the prime 2 appeared in the first iterate,
+                            no subsequent iterate has a primitive prime divisor. 
+                            So we can say the Zsigmondy set is as follows:
+                        </p>
+
+                        $$\mathcal{Z} = \{2,3,4,5,\ldots\}$$
+
+                        <p>
+                            Thus, we observe the Zsigmondy set is <strong>infinite!</strong>
+                            We were able to determine this without computing
+                            infinitely many iterates.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <p>
+                In this example, the sequence eventually becomes constant.
+                But what happens when the sequence grows indefinitely? 
+                Is the Zsigmondy set always infinite or can it be finite?
+            </p>
+
+            <div class="explore">
+                <strong>Hypothesize About the Following Questions:</strong>
+
+                <p>
+                    Under what conditions is a Zsigmondy set finite? 
+                </p>
+
+                <p>
+                    If it is finite, can we determine how large it can be
+                    without computing every iterate?
+                </p>
+                <p>
+                    In what cases is the Zsigmondy set infinite?
+                </p>
+            </div>
+            <div class="notepad">
+                <label for="zsigmondy-notes">Journal</label>
+                <textarea
+                    id="zsigmondy-notes"
+                    placeholder="What did you notice? Jot down your thoughts..."
+                    rows="3"></textarea>
+            </div>
+
 
         </section>
-
 
     </main>
 
     <script type="module" src="./src/sequence.ts"></script>
     <script type="module" src="./src/factorization.ts"></script>
     <script type="module" src="./src/sequence-ppd.ts"></script>
+    <script type="module" src="./src/zsigmondy.ts"></script>
+
 </body>
 </html>

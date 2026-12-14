@@ -1,57 +1,85 @@
+
 import { primeExponentials } from "extra-bigint";
 import posthog from "./analytics";
 
+const MAX_VALUE = 1_000_000_000_000n;
 
-// Update Window interface
-declare global {
-    interface Window {
-        MathJax: {
-            typesetPromise: (elements: HTMLElement[]) => Promise<void>;
-            typesetClear: (elements: HTMLElement[]) => void;
-        };
-    }
-}
+const firstInput = document.getElementById("number-input") as HTMLInputElement;
+const secondInput = document.getElementById("compare-input") as HTMLInputElement;
+const output = document.getElementById("factorization-result")!;
 
-function primeFactorization(n: bigint): string {
-    const factors = primeExponentials(n);
+function formatFactors(
+    factors: [bigint, bigint][],
+    previous = new Set<bigint>(),
+    compare = false
+): string {
     return factors.map(([prime, exponent]) => {
-        if (exponent === 1n) {
-            return String(prime);
-        }
-        return `${prime}^{${exponent}}`;
-    }).join(" \\times ");
+        const power = exponent === 1n ? "" : `<sup>${exponent}</sup>`;
+
+        const style = compare
+            ? previous.has(prime) ? "previous" : "primitive"
+            : "";
+
+        return `<span class="${style}">${prime}${power}</span>`;
+    }).join(" × ");
 }
 
-async function generateFactorization(): Promise<void> {
-    const input = document.getElementById("number-input") as HTMLInputElement;
-    const output = document.getElementById("factorization-result") as HTMLParagraphElement;
+function parseNumber(value: string): bigint {
+    const n = BigInt(value);
 
-    // Track interaction
+    if (n < 2n || n > MAX_VALUE) {
+        throw new Error("Enter an integer between 2 and 1 trillion.");
+    }
+
+    return n;
+}
+
+function generateFactorization(): void {
     posthog.capture("factorization_requested", {
-        number: input.value
+        number: firstInput.value,
+        comparison: secondInput.value
     });
 
     try {
-        window.MathJax.typesetClear([output]);
-        const n = BigInt(input.value);
+        const a = parseNumber(firstInput.value);
+        const first = [...primeExponentials(a)];
 
-        if (n < 2n) {
-            output.textContent = "Please enter an integer greater than 1.";
-            return;
-        }
+        output.innerHTML = `<p>${a} = ${formatFactors(first)}</p>`;
 
-        if (n > 1_000_000_000_000n) {
-            output.textContent = "Try a number no larger than 1 trillion!";
-            return;
-        }
+        if (!secondInput.value.trim()) return;
 
-        output.textContent = `$${n} = ${primeFactorization(n)}$`;
-        await window.MathJax.typesetPromise([output]);
+        const b = parseNumber(secondInput.value);
+        const second = [...primeExponentials(b)];
+
+        const previous = new Set(first.map(([prime]) => prime));
+        const newPrimes = second
+            .map(([prime]) => prime)
+            .filter(prime => !previous.has(prime));
+
+        output.innerHTML += `
+            <p>${b} = ${formatFactors(second, previous, true)}</p>
+            <p>New primes: ${newPrimes.join(", ") || "None"}</p>
+        `;
 
     } catch (error) {
-        console.error(error);
-        output.textContent = "Unable to factorize this number.";
+        output.textContent = String(error);
     }
 }
 
-document.getElementById("factorize")!.addEventListener("click", generateFactorization);
+document.getElementById("factorize")!
+    .addEventListener("click", generateFactorization);
+
+document.querySelectorAll<HTMLButtonElement>("[data-number]")
+    .forEach(button => {
+        button.addEventListener("click", () => {
+            firstInput.value = button.dataset.number!;
+            secondInput.value = button.dataset.compare || "";
+
+            posthog.capture("factorization_preset_selected", {
+                number: firstInput.value,
+                comparison: secondInput.value
+            });
+
+            generateFactorization();
+        });
+    });

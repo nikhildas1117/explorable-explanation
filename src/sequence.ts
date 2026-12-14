@@ -1,40 +1,97 @@
+
 import { compile } from "mathjs";
 import posthog from "./analytics";
 
+const MAX_ITERATIONS = 10;
+
+const functionInput = document.getElementById("function") as HTMLInputElement;
+const startingInput = document.getElementById("starting-point") as HTMLInputElement;
+const output = document.getElementById("sequence") as HTMLOListElement;
+const nextButton = document.getElementById("next-iterate") as HTMLButtonElement;
+
+let expression = "";
+let x = 0;
+let n = 0;
+
+function resetSequence(): void {
+    expression = functionInput.value;
+    x = Number(startingInput.value);
+    n = 0;
+
+    output.innerHTML = "";
+    nextButton.disabled = false;
+}
+
+function nextIterate(): void {
+    if (n >= MAX_ITERATIONS) return;
+
+    try {
+        const previous = x;
+        const f = compile(expression);
+        const next = f.evaluate({ x });
+
+        if (typeof next !== "number" || !Number.isFinite(next)) {
+            throw new Error("Result is not a finite real number.");
+        }
+
+        x = next;
+        n++;
+
+        const item = document.createElement("li");
+        item.textContent = `f(${previous}) = ${x}`;
+        output.appendChild(item);
+
+        posthog.capture("sequence_iterate_revealed", {
+            map: expression,
+            iteration: n,
+            value: x
+        });
+
+        nextButton.disabled = n >= MAX_ITERATIONS;
+
+    } catch (error) {
+        const item = document.createElement("li");
+        item.textContent = "This iterate has more than 309 digits! Unfortunately, we cannot display it.";
+        output.appendChild(item);
+
+        nextButton.disabled = true;
+    }
+}
+
 function generateSequence(): void {
-    const functionInput = document.getElementById("function") as HTMLInputElement;
-    const startingInput = document.getElementById("starting-point") as HTMLInputElement;
-    const output = document.getElementById("sequence") as HTMLOListElement;
+    resetSequence();
 
-    const expression: string = functionInput.value;
-    let x: number = Number(startingInput.value);
-
-    // Track interaction
     posthog.capture("sequence_generated", {
         map: expression,
         starting_point: Number.isFinite(x) ? x : null
     });
 
-    output.innerHTML = "";
-
-    try {
-        const f = compile(expression);
-
-        for (let n = 1; n <= 10; n++) {
-            x = f.evaluate({ x });
-
-            if (typeof x !== "number" || !Number.isFinite(x)) {
-                throw new Error("Result is not a finite real number.");
-            }
-
-            const item = document.createElement("li");
-            item.textContent = String(x);
-            output.appendChild(item);
-        }
-    } catch (error) {
-        output.textContent = `This sequence contains iterates of more than 308 digits!
-            Try changing some parameters to see what's possible :) `;
+    while (n < MAX_ITERATIONS && !nextButton.disabled) {
+        nextIterate();
     }
 }
 
-document.getElementById("generate")!.addEventListener("click", generateSequence);
+document.getElementById("generate")!
+    .addEventListener("click", generateSequence);
+
+nextButton.addEventListener("click", nextIterate);
+
+document.getElementById("reset-sequence")!
+    .addEventListener("click", resetSequence);
+
+functionInput.addEventListener("input", resetSequence);
+startingInput.addEventListener("input", resetSequence);
+
+document.querySelectorAll<HTMLButtonElement>("[data-function]")
+    .forEach(button => {
+        button.addEventListener("click", () => {
+            functionInput.value = button.dataset.function!;
+            resetSequence();
+
+            posthog.capture("sequence_preset_selected", {
+                map: functionInput.value
+            });
+        });
+    });
+
+resetSequence();
