@@ -8,4 +8,4 @@ posthog.init(import.meta.env.VITE_POSTHOG_API_KEY, {
     person_profiles: "identified_only"
 });
 
-export default posthog;git add src/analytics.ts
+export default posthog;
