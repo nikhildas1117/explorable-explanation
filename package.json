@@ -5,7 +5,8 @@
   "packageManager": "pnpm@12.29.0",
   "scripts": {
     "dev": "pnpm setup && vite",
-    "build": "vite build",
+    "build": "pnpm setup && vite build",
+    "preview": "vite preview",
     "setup": "mkdir -p public/mathjax && cp -R node_modules/mathjax/es5/. public/mathjax/"
   },
   "devDependencies": {
