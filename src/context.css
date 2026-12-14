@@ -1,0 +1,44 @@
+.context-word {
+    background: none;
+    border: none;
+    padding: 0;
+    color: maroon;
+    text-decoration: underline dotted;
+    text-underline-offset: 4px;
+    cursor: pointer;
+    font: inherit;
+}
+
+#context-popup {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    width: 320px;
+    max-width: calc(100vw - 16px);
+    box-sizing: border-box;
+    padding: 16px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: white;
+    color: #666;
+    box-shadow: 0 4px 16px #0002;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+#context-popup strong {
+    color: maroon;
+}
+
+#context-popup p {
+    margin: 8px 0;
+}
+
+#context-popup a {
+    color: maroon;
+}
+
+#context-popup small {
+    display: block;
+    margin-top: 8px;
+}

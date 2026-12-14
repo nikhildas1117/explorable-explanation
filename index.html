@@ -30,7 +30,16 @@
         <section>
             <p> Data: Please note interactions will be anonymously recorded for this user study.</p>
 
-            <p>Prerequisites: &nbsp; Addition, Division, Exponents</p>
+            <p>
+                Prerequisites: &nbsp;
+                <button class="context-word" data-wiki="Addition">Addition</button>,
+                <button class="context-word" data-wiki="Division_(mathematics)">Division</button>,
+                <button class="context-word" data-wiki="Exponentiation">Exponents</button>,
+                <button class="context-word" data-wiki="Set_(mathematics)">Sets</button>,
+                <button class="context-word" data-wiki="Infinity">Infinity (High Level)</button>
+            </p>
+
+            <div id="context-popup" popover></div>
 
             <p>Learning Goals:</p>
 
@@ -67,7 +76,11 @@
             $$f(f(f(0))) = f(f(1)) = f(2) = 5$$
 
             <p>
-                Each time we apply this map, we get a new term. Each term is called an <strong>iterate</strong>.
+                Each time we apply this map, we get a new term. Each term is called an <strong>iterate</strong>. 
+            </p>
+
+            <p>
+                For instance, the 1st iterate is 1, the 2nd iterate is 2, the 3rd iterate is 5, and so on.
             </p>
 
             <p>
@@ -495,6 +508,7 @@
     <script type="module" src="./src/sequence-ppd.ts"></script>
     <script type="module" src="./src/zsigmondy.ts"></script>
     <script type="module" src="./src/notes.ts"></script>
+    <script type="module" src="./src/context.ts"></script>
 
 </body>
 </html>
